@@ -1,8 +1,22 @@
 # feeds — bookmarks X → bibliothèque de savoir
 
-Pipeline quotidien qui récupère les bookmarks X, lit leur contenu et les pages
+Pipeline d’import qui récupère les bookmarks X, lit leur contenu et les pages
 qu'ils référencent, en extrait du savoir via Claude, et l'organise en
 bibliothèque markdown versionnée. Design détaillé : [docs/reco-pinned-tweets-knowledge.md](docs/reco-pinned-tweets-knowledge.md).
+
+## Import automatique en pause (11 décembre 2026)
+
+La collecte quotidienne est désactivée. Le dernier import a été bloqué par
+une erreur de facturation de l’API X (HTTP 402). Aucun crédit n’est nécessaire
+pour consulter les [sources](sources/), les [synthèses](notes/) et les index
+[par thème](indexes/by-tag.md) ou [par date](indexes/by-date.md).
+
+Pour reprendre ponctuellement, vérifier les crédits et le plafond de dépense
+de l’app X, puis lancer **Ingestion des bookmarks** depuis l’onglet Actions en
+cochant **Autoriser les appels API facturables**. Laisser `backfill` vide au
+premier essai et vérifier que de nouvelles fiches apparaissent s’il y a de
+nouveaux favoris. X et Claude peuvent facturer les appels. Ne rétablir une
+planification que si la bibliothèque est effectivement utilisée.
 
 ## Structure
 

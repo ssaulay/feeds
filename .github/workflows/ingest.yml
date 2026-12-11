@@ -1,10 +1,14 @@
 name: Ingestion des bookmarks
 
 on:
-  schedule:
-    - cron: "17 6 * * *" # tous les jours à 06:17 UTC
+  # Import automatique en pause. Voir le README avant de rétablir un cron.
   workflow_dispatch:
     inputs:
+      confirm_paid_import:
+        description: "Autoriser les appels API facturables (X et éventuellement Claude)"
+        required: true
+        type: boolean
+        default: false
       backfill:
         description: "Paginer l'historique jusqu'à N bookmarks non traités"
         required: false
@@ -19,6 +23,7 @@ concurrency:
 
 jobs:
   ingest:
+    if: ${{ inputs.confirm_paid_import }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
